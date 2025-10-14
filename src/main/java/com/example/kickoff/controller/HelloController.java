@@ -2,22 +2,28 @@ package com.example.kickoff.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.beans.factory.annotation.Autowired;
+import com.example.kickoff.service.HelloService;
+
 
 
 @RestController
 public class HelloController {
    
-    public String getMethod(@RequestParam String paramString){
-        return new String();
-    }
+    @Autowired
+    private HelloService helloService;
+
     @GetMapping("/hello")
-    public String sayHello(){
-        return "Hello Sahil,Welcome to SpringBoot";
+    public String hello() {
+        return helloService.sayHello();
     }
-    @GetMapping("/studentinfo")
-    public String getStudentInfo(){
-         return ("Student Name: Sahil, course: CSE, college: SECE");      
+    @Autowired
+        private HelloService helloServiceGreet;
+
+    @GetMapping("/greet")
+    public String greet() {
+        return helloServiceGreet.getGreeting();
 }
 }
+
 
