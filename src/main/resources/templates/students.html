@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student List</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <h1>Student List</h1>
+    <div class="text-center">
+        <a href="/web/students/add" class="btn">Add New Student</a>  <!-- Updated URL -->
+    </div>
+    <br>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="student : ${students}">
+            <td th:text="${student.id}"></td>
+            <td th:text="${student.name}"></td>
+            <td th:text="${student.age}"></td>
+            <td th:text="${student.email}"></td>
+            <td>
+                <a th:href="@{/web/students/edit/{id}(id=${student.id})}" class="btn btn-edit">Edit</a>  <!-- Updated URL -->
+                <a th:href="@{/web/students/delete/{id}(id=${student.id})}" class="btn btn-danger">Delete</a>  <!-- Updated URL -->
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
